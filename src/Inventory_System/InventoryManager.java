@@ -1,77 +1,45 @@
 package Inventory_System;
 
+import Inventory_System.interfaces.Product;
+
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public class InventoryManager {
-    List<Product> Products;
-
-    public InventoryManager(List<Product> Products) {
-        this.Products = Products;
-    }
-
-    public void addProduct(Product product) {
-        if (product == null) {
-            System.out.println("product connot be null");
-        }
-        Products.add(product);
-        System.out.println("Product were succefully added");
-    }
-    public String searchproduct(String name)
+    private Map<String ,Product> inventory;
+    public void addProduct(String type,String name,int price,int qtz,Object... args)
     {
-        for (Product product : Products) {
-            if(product.getName().equals(name))
-            {
-                product.getDetails();
-            }
-        }
-    }
-    public String showallproduct() {
-        for (Product product : Products) {
-            return product.getDetails();
-        }
-        return null;
+        Product product=new productFactory().createClass(type, name, price, args);
+        inventory.put(type,product);
+        System.out.println("product "+name +"was added");
     }
 
-    public void updatestockquantity(String name, int qty) {
-        for (Product product : Products) {
-            if (product.getName().equals(name)) {
-                product.setQty(qty);
-                System.out.println(product.getName() + "'s new quantity was set");
-            }
-
-        }
-        System.out.println("no such product was found ");
+    public void removeProduct(String name)
+    {
+        if(inventory.remove(name)!=null) {System.out.println("the product "+name +"was removed");}
+        else{System.out.println("name was product was not found");}
 
     }
-
-    public void makeoutOfStock(String name) {
-        for (Product product : Products) {
-            if (product.getName().equals(name)) {
-                product.setQty(0);
-                System.out.println(product.getName() + " is out of stock now");
-            }
+    public void showaallProduct()
+    {
+        for(Product product:inventory.values())
+        {
+            System.out.println(product.display());
         }
-        System.out.println("no such product was found ");
     }
 
-    public void search(String name) {
-        for (Product product1 : Products) {
-            if (product1.getName().equals(name)) {
-                System.out.println(product1.getDetails());
-
-            }
+    public void searchProduct(String name)
+    {
+        Product product=inventory.get(name);
+        if(product!=null)
+        {
+            System.out.println(product.display());
         }
-        System.out.println("No such product was found");
-    }
-
-    public String StringremoveProduct(String name) {
-        for (Product product1 : Products) {
-            if (product1.getName().equals(name)) {
-                Products.remove(product1);
-                return "the given product was removed";
-            }
+        else{
+            System.out.println("give product was not found");
         }
-        return "give product name was not found";
+
     }
 
 
