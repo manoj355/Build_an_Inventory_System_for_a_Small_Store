@@ -15,6 +15,8 @@ public class phone implements Product {
         this.storage=storage;
         this.id_number=id_number;
 
+
+
     }
 
     @Override

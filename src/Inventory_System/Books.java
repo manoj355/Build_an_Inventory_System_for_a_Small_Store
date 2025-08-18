@@ -7,6 +7,7 @@ public class Books implements Product {
     private String name;
     private int price;
     private int pages;
+    private int qtz;
 
     public Books(String name,int price,int pages)
     {
@@ -36,12 +37,12 @@ public class Books implements Product {
     @Override
     public int getqty()
     {
-        return this.price;
+        return this.qtz;
     }
     public void setQty()
 
     {
-        this.price=price;
+        this.qtz=qtz;
     }
     @Override
     public String display()
